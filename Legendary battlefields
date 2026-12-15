@@ -1,0 +1,187 @@
+--[[
+    Battlefields of Legends
+    Key: zrx2gkv78jo
+    Loader: loadstring(game:HttpGet("https://raw.githubusercontent.com/YOURUSER/YOURREPO/main/BattlefieldsOfLegends.lua"))()
+]]--
+
+local KEY = "zrx2gkv78jo"
+
+-- ========== KEY CHECK ==========
+local function askKey()
+    local ok = false
+    local gui = Instance.new("ScreenGui")
+    gui.Name = "BOL_KeyGui"
+    gui.ResetOnSpawn = false
+    gui.Parent = game:GetService("CoreGui")
+    local frame = Instance.new("Frame")
+    frame.Size = UDim2.new(0,300,0,180)
+    frame.Position = UDim2.new(0.5,-150,0.5,-90)
+    frame.BackgroundColor3 = Color3.fromRGB(18,18,28)
+    frame.BorderSizePixel = 0
+    frame.Parent = gui
+    Instance.new("UICorner",frame).CornerRadius = UDim.new(0,10)
+    local title = Instance.new("TextLabel")
+    title.Size = UDim2.new(1,0,0,40)
+    title.BackgroundTransparency = 1
+    title.Text = "Battlefields of Legends"
+    title.TextColor3 = Color3.fromRGB(120,200,255)
+    title.Font = Enum.Font.GothamBold
+    title.TextSize = 18
+    title.Parent = frame
+    local box = Instance.new("TextBox")
+    box.Size = UDim2.new(0,240,0,40)
+    box.Position = UDim2.new(0.5,-120,0,55)
+    box.BackgroundColor3 = Color3.fromRGB(30,30,45)
+    box.BorderSizePixel = 0
+    box.PlaceholderText = "Enter Key..."
+    box.TextColor3 = Color3.fromRGB(255,255,255)
+    box.Font = Enum.Font.Gotham
+    box.TextSize = 16
+    box.Text = ""
+    box.Parent = frame
+    Instance.new("UICorner",box).CornerRadius = UDim.new(0,6)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(0,240,0,40)
+    btn.Position = UDim2.new(0.5,-120,0,115)
+    btn.BackgroundColor3 = Color3.fromRGB(60,130,220)
+    btn.BorderSizePixel = 0
+    btn.Text = "Verify"
+    btn.TextColor3 = Color3.fromRGB(255,255,255)
+    btn.Font = Enum.Font.GothamBold
+    btn.TextSize = 16
+    btn.Parent = frame
+    Instance.new("UICorner",btn).CornerRadius = UDim.new(0,6)
+    btn.MouseButton1Click:Connect(function()
+        if box.Text == KEY then
+            ok = true
+            gui:Destroy()
+        else
+            box.Text = ""
+            box.PlaceholderText = "Wrong Key!"
+        end
+    end)
+    repeat task.wait(0.1) until ok
+end
+
+askKey()
+
+-- ========== LOADING SCREEN ==========
+local loadGui = Instance.new("ScreenGui")
+loadGui.Name = "BOL_Load"
+loadGui.ResetOnSpawn = false
+loadGui.Parent = game:GetService("CoreGui")
+local lf = Instance.new("Frame")
+lf.Size = UDim2.new(1,0,1,0)
+lf.BackgroundColor3 = Color3.fromRGB(10,10,20)
+lf.BackgroundTransparency = 0.05
+lf.BorderSizePixel = 0
+lf.Parent = loadGui
+local lt = Instance.new("TextLabel")
+lt.Size = UDim2.new(1,0,0,60)
+lt.Position = UDim2.new(0,0,0.45,0)
+lt.BackgroundTransparency = 1
+lt.Text = "Battlefields of Legends"
+lt.TextColor3 = Color3.fromRGB(120,200,255)
+lt.Font = Enum.Font.GothamBold
+lt.TextSize = 32
+lt.Parent = lf
+local ls = Instance.new("TextLabel")
+ls.Size = UDim2.new(1,0,0,30)
+ls.Position = UDim2.new(0,0,0.53,0)
+ls.BackgroundTransparency = 1
+ls.Text = "Loading Interface..."
+ls.TextColor3 = Color3.fromRGB(200,200,220)
+ls.Font = Enum.Font.Gotham
+ls.TextSize = 14
+ls.Parent = lf
+task.wait(1.5)
+loadGui:Destroy()
+
+-- ========== STATE ==========
+local State = {
+    SprintAssist = false,
+    ShadowDash = false,
+    Aimlock = false,
+    SpeedBoost = false,
+    AutoJump = false,
+    ESP = false,
+    Fly = false,
+    InfiniteJump = false,
+}
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local LP = Players.LocalPlayer
+local Mouse = LP:GetMouse()
+
+-- ========== MAIN GUI ==========
+local gui = Instance.new("ScreenGui")
+gui.Name = "BattlefieldsOfLegends"
+gui.ResetOnSpawn = false
+gui.Parent = game:GetService("CoreGui")
+
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0,320,0,420)
+main.Position = UDim2.new(0.5,-160,0.5,-210)
+main.BackgroundColor3 = Color3.fromRGB(18,18,28)
+main.BorderSizePixel = 0
+main.Parent = gui
+Instance.new("UICorner",main).CornerRadius = UDim.new(0,8)
+
+local header = Instance.new("Frame")
+header.Size = UDim2.new(1,0,0,40)
+header.BackgroundColor3 = Color3.fromRGB(30,30,50)
+header.BorderSizePixel = 0
+header.Parent = main
+Instance.new("UICorner",header).CornerRadius = UDim.new(0,8)
+
+local htitle = Instance.new("TextLabel")
+htitle.Size = UDim2.new(1,-40,1,0)
+htitle.Position = UDim2.new(0,10,0,0)
+htitle.BackgroundTransparency = 1
+htitle.Text = "Battlefields of Legends"
+htitle.TextColor3 = Color3.fromRGB(120,200,255)
+htitle.Font = Enum.Font.GothamBold
+htitle.TextSize = 16
+htitle.TextXAlignment = Enum.TextXAlignment.Left
+htitle.Parent = header
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.new(0,28,0,28)
+closeBtn.Position = UDim2.new(1,-34,0,6)
+closeBtn.BackgroundColor3 = Color3.fromRGB(200,60,60)
+closeBtn.BorderSizePixel = 0
+closeBtn.Text = "X"
+closeBtn.TextColor3 = Color3.fromRGB(255,255,255)
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextSize = 14
+closeBtn.Parent = header
+Instance.new("UICorner",closeBtn).CornerRadius = UDim.new(0,6)
+
+-- Toggle button
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Size = UDim2.new(0,60,0,60)
+toggleBtn.Position = UDim2.new(0,15,0.5,-30)
+toggleBtn.BackgroundColor3 = Color3.fromRGB(60,130,220)
+toggleBtn.BorderSizePixel = 0
+toggleBtn.Text = "BOL"
+toggleBtn.TextColor3 = Color3.fromRGB(255,255,255)
+toggleBtn.Font = Enum.Font.GothamBold
+toggleBtn.TextSize = 14
+toggleBtn.Parent = gui
+Instance.new("UICorner",toggleBtn).CornerRadius = UDim.new(0,30)
+
+-- Draggable main
+local dragging, dragInput, dragStart, startPos
+header.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = main.Position
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then dragging = false end
+        end)
+    end
+end)
+header.InputChanged:Connect(function(
